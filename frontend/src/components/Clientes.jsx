@@ -1,8 +1,8 @@
-/* eslint-disable react-hooks/set-state-in-effect */
+
 import { useEffect, useState } from "react";
 
 function Clientes() {
-    const API = "http://localhost:3001/clientes";
+    const API = `${import.meta.env.VITE_API_URL}/clientes`;
 
     const [clientes, setClientes] = useState([]);
     const [idEditar, setIdEditar] = useState("");
@@ -79,9 +79,7 @@ function Clientes() {
         try {
             const respuesta = await fetch(API, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(datosCliente())
             });
 
@@ -94,7 +92,6 @@ function Clientes() {
             limpiarFormulario();
             setMensaje("Cliente insertado correctamente en MySQL.");
             await obtenerClientes();
-
         } catch (err) {
             setError(err.message);
         }
@@ -118,9 +115,7 @@ function Clientes() {
         try {
             const respuesta = await fetch(`${API}/${idEditar}`, {
                 method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(datosCliente())
             });
 
@@ -133,7 +128,6 @@ function Clientes() {
             limpiarFormulario();
             setMensaje("Cliente modificado correctamente.");
             await obtenerClientes();
-
         } catch (err) {
             setError(err.message);
         }
@@ -167,7 +161,6 @@ function Clientes() {
             limpiarFormulario();
             setMensaje("Cliente eliminado correctamente.");
             await obtenerClientes();
-
         } catch (err) {
             setError(err.message);
         }
@@ -208,7 +201,6 @@ function Clientes() {
                     </h3>
 
                     <form onSubmit={(e) => e.preventDefault()}>
-
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
                             <div>
@@ -266,47 +258,30 @@ function Clientes() {
                         </div>
 
                         <div className="flex flex-wrap gap-3 mt-6">
-
-                            <button
-                                type="button"
-                                onClick={insertarCliente}
-                                className="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-lg font-semibold"
-                            >
+                            <button type="button" onClick={insertarCliente}
+                                className="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-lg font-semibold">
                                 Insertar
                             </button>
 
-                            <button
-                                type="button"
-                                onClick={buscarClientes}
-                                className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold"
-                            >
+                            <button type="button" onClick={buscarClientes}
+                                className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold">
                                 Buscar
                             </button>
 
-                            <button
-                                type="button"
-                                onClick={modificarCliente}
-                                className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold"
-                            >
+                            <button type="button" onClick={modificarCliente}
+                                className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold">
                                 Modificar
                             </button>
 
-                            <button
-                                type="button"
-                                onClick={eliminarCliente}
-                                className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold"
-                            >
+                            <button type="button" onClick={eliminarCliente}
+                                className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold">
                                 Eliminar
                             </button>
 
-                            <button
-                                type="button"
-                                onClick={limpiarFormulario}
-                                className="bg-slate-500 hover:bg-slate-600 text-white px-6 py-3 rounded-lg font-semibold"
-                            >
+                            <button type="button" onClick={limpiarFormulario}
+                                className="bg-slate-500 hover:bg-slate-600 text-white px-6 py-3 rounded-lg font-semibold">
                                 Limpiar
                             </button>
-
                         </div>
                     </form>
                 </div>
@@ -330,7 +305,6 @@ function Clientes() {
                     </h3>
 
                     <div className="flex flex-wrap gap-3 mb-6">
-
                         <input
                             type="text"
                             value={busqueda}
@@ -345,31 +319,22 @@ function Clientes() {
                             className="flex-1 min-w-64 border border-slate-300 rounded-lg p-3"
                         />
 
-                        <button
-                            type="button"
-                            onClick={buscarClientes}
-                            className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold"
-                        >
+                        <button type="button" onClick={buscarClientes}
+                            className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold">
                             Buscar
                         </button>
 
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setBusqueda("");
-                                setFiltro("");
-                            }}
-                            className="bg-slate-500 hover:bg-slate-600 text-white px-6 py-3 rounded-lg font-semibold"
-                        >
+                        <button type="button" onClick={() => {
+                            setBusqueda("");
+                            setFiltro("");
+                        }}
+                            className="bg-slate-500 hover:bg-slate-600 text-white px-6 py-3 rounded-lg font-semibold">
                             Mostrar todos
                         </button>
-
                     </div>
 
                     <div className="overflow-x-auto">
-
                         <table className="w-full border-collapse">
-
                             <thead>
                                 <tr className="bg-slate-200 text-slate-700">
                                     <th className="p-3">ID</th>
@@ -388,11 +353,9 @@ function Clientes() {
                                         <td className="p-3">{cliente.correo}</td>
                                         <td className="p-3">{cliente.direccion}</td>
                                         <td className="p-3">
-                                            <button
-                                                type="button"
+                                            <button type="button"
                                                 onClick={() => seleccionarCliente(cliente)}
-                                                className="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-semibold"
-                                            >
+                                                className="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-semibold">
                                                 Seleccionar
                                             </button>
                                         </td>
@@ -407,7 +370,6 @@ function Clientes() {
                                     </tr>
                                 )}
                             </tbody>
-
                         </table>
                     </div>
                 </div>
