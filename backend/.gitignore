@@ -1,0 +1,17 @@
+
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Variables de entorno
+.env
+**/.env
+.env.*
+**/.env.*
+
+# Certificados
+backend/certs/
+
+# Archivos generados
+dist/
+build/

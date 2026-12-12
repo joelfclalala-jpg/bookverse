@@ -1,0 +1,613 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f3e9d7;
+  color: #49372d;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.8;
+}
+
+header {
+  background-color: #49372d;
+  color: #f3e9d7;
+  padding: 25px 35px;
+  text-align: center;
+  border-bottom: 5px solid #ad8b55;
+}
+
+header h1 {
+  font-size: 38px;
+  letter-spacing: 5px;
+  font-family: Georgia, serif;
+  color: #e5c99b;
+  margin-bottom: 15px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav a,
+nav button {
+  color: #f3e9d7;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: 0.3s;
+}
+
+nav a:hover,
+nav button:hover {
+  color: #d8b77c;
+  text-decoration: underline;
+}
+
+section {
+  max-width: 1100px;
+  margin: 45px auto;
+  padding: 45px;
+  background-color: #fff9ed;
+  border: 1px solid #d8c3a5;
+  box-shadow: 5px 5px 15px rgba(73, 55, 45, 0.12);
+  text-align: center;
+}
+
+section h2 {
+  color: #713c45;
+  font-size: 30px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+section h3 {
+  color: #8b6546;
+  font-size: 22px;
+  margin: 20px 0 10px;
+}
+
+section p {
+  font-size: 17px;
+  margin-bottom: 18px;
+  text-align: justify;
+}
+
+button {
+  background-color: #713c45;
+  color: #fff9ed;
+  border: 1px solid #ad8b55;
+  padding: 12px 25px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #49372d;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #b9a181;
+  background-color: #fffdf7;
+  color: #49372d;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+form {
+  max-width: 600px;
+  margin: auto;
+}
+
+form button {
+  margin-top: 15px;
+}
+
+footer {
+  background-color: #49372d;
+  color: #f3e9d7;
+  text-align: center;
+  padding: 25px;
+  border-top: 5px solid #ad8b55;
+}
+
+.menu-administracion {
+  position: relative;
+}
+
+.submenu-administracion {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 190px;
+  background-color: #49372d;
+  border: 1px solid #ad8b55;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.submenu-administracion a {
+  padding: 10px;
+}
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 28px;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  section {
+    margin: 25px 15px;
+    padding: 25px 18px;
+  }
+
+  section h2 {
+    font-size: 25px;
+  }
+
+  section p {
+    font-size: 16px;
+  }
+}
+
+/* GALERÍA BOOKVERSE - ESTILO PINTEREST */
+
+.galeria {
+  background-color: #191411;
+  padding: 55px 25px;
+  text-align: center;
+}
+
+.galeria h2 {
+  color: #e4d4c4;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.galeria > p {
+  max-width: 850px;
+  margin: 0 auto 18px;
+  color: #b5aaa0;
+  line-height: 1.8;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: 35px auto 0;
+}
+
+.galeria-item {
+  background: #292019;
+  border: 1px solid #594637;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.galeria-item:hover {
+  transform: translateY(-5px);
+  border-color: #b49a7b;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  filter: sepia(15%) saturate(85%);
+  transition: transform 0.4s ease;
+}
+
+.galeria-item:hover img {
+  transform: scale(1.06);
+}
+
+.galeria-item h3 {
+  color: #e2cfb9;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  padding: 15px;
+  margin: 0;
+}
+
+/* VISOR DE IMAGEN COMPLETA */
+
+.visor-imagen {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 10, 9, 0.96);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+  padding: 45px 20px 20px;
+}
+
+.visor-imagen img {
+  max-width: 90%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.visor-imagen p {
+  color: #e4d4c4;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-top: 18px;
+}
+
+.cerrar-imagen {
+  position: absolute;
+  top: 15px;
+  right: 30px;
+  color: #e4d4c4;
+  background: transparent;
+  border: none;
+  font-size: 45px;
+  cursor: pointer;
+}
+
+.cerrar-imagen:hover {
+  color: white;
+}
+
+/* ADAPTACIÓN A TABLETAS Y CELULARES */
+
+@media (max-width: 800px) {
+  .galeria-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-item img {
+    height: 230px;
+  }
+
+  .visor-imagen img {
+    max-width: 100%;
+    max-height: 70vh;
+  }
+}
+
+
+.pagina-administracion {
+  min-height: 85vh;
+  padding: 60px 8%;
+  background-color: #191411;
+  color: #e4d4c4;
+}
+
+.pagina-administracion h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.pagina-administracion p {
+  text-align: center;
+  color: #b5aaa0;
+  line-height: 1.7;
+}
+
+.espacio-formulario {
+  min-height: 400px;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 30px;
+  border: 1px solid #594637;
+  border-radius: 10px;
+  background-color: #211a15;
+}
+
+/* =================================
+   NAVEGACIÓN ENTRE APARTADOS
+================================= */
+
+/* Ocultar todas las secciones */
+main > section {
+  display: none;
+}
+
+/* Mostrar únicamente la sección seleccionada */
+main > section:target {
+  display: block;
+  animation: aparecer 0.4s ease;
+}
+
+/* Mostrar Inicio cuando se abre la página */
+body:not(:has(main > section:target)) main > #inicio {
+  display: block;
+}
+
+/* Animación al cambiar de apartado */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.menu-administracion {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-administracion > button {
+  cursor: pointer;
+}
+
+.submenu-administracion {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.submenu-administracion button {
+  padding: 12px 16px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+.submenu-administracion button:hover {
+  background: #f3e8ee;
+}
+
+.pagina-administracion {
+  min-height: 80vh;
+  padding: 40px 6%;
+}
+
+.pagina-administracion section {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pagina-administracion h2,
+.pagina-administracion h3 {
+  text-align: center;
+}
+
+.pagina-administracion form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.pagina-administracion input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.pagina-administracion form button,
+.pagina-administracion table button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagina-administracion form button {
+  margin-top: 10px;
+}
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 25px;
+}
+
+.pagina-administracion table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pagina-administracion th,
+.pagina-administracion td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.pagina-administracion th {
+  background: #f3e8ee;
+}
+
+.pagina-administracion td button {
+  margin: 3px;
+}
+
+@media (max-width: 768px) {
+  .pagina-administracion {
+    padding: 25px 4%;
+  }
+
+  .pagina-administracion table {
+    min-width: 750px;
+  }
+}
+.pagina-administracion {
+  min-height: 80vh;
+  padding: 40px 6%;
+  background: #fffafc;
+}
+
+.pagina-administracion section {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 35px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.pagina-administracion h2 {
+  color: #762c4c;
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.pagina-administracion p {
+  color: #555;
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.pagina-administracion h3 {
+  color: #762c4c;
+  margin: 30px 0 20px;
+}
+
+.formulario-admin {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+  padding: 25px;
+  background: #fff3f7;
+  border-radius: 12px;
+}
+
+.formulario-admin label {
+  color: #572139;
+  font-weight: bold;
+}
+
+.formulario-admin input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d9b7c5;
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+
+.formulario-admin button {
+  grid-column: 1 / -1;
+  padding: 13px;
+  background: #762c4c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.formulario-admin button:hover {
+  background: #a34b70;
+}
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pagina-administracion table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  min-width: 750px;
+}
+
+.pagina-administracion th {
+  background: #762c4c;
+  color: white;
+  padding: 13px;
+}
+
+.pagina-administracion td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #eadce2;
+  color: #444;
+}
+
+.pagina-administracion tr:nth-child(even) {
+  background: #fff3f7;
+}
+
+.pagina-administracion td button {
+  padding: 8px 12px;
+  margin: 3px;
+  border: none;
+  border-radius: 6px;
+  background: #762c4c;
+  color: white;
+  cursor: pointer;
+}
+
+.pagina-administracion td button:hover {
+  background: #a34b70;
+}
+
+@media (max-width: 700px) {
+  .pagina-administracion {
+    padding: 20px 12px;
+  }
+
+  .pagina-administracion section {
+    padding: 20px 12px;
+  }
+
+  .formulario-admin {
+    grid-template-columns: 1fr;
+  }
+}
