@@ -2,17 +2,32 @@
 const mysql = require("mysql2");
 const fs = require("fs");
 const path = require("path");
+
 require("dotenv").config({
     path: path.join(__dirname, "..", ".env")
 });
 
-// Ruta del certificado SSL de Aiven
-const rutaCertificado = path.join(
+// Ruta del certificado SSL
+const rutaRender = "/etc/secrets/ca.pem";
+
+const rutaLocal = path.join(
     __dirname,
     "..",
     "certs",
     "ca.pem"
 );
+
+// Detectar dónde está disponible el certificado
+const rutaCertificado = fs.existsSync(rutaRender)
+    ? rutaRender
+    : rutaLocal;
+
+// Comprobar que exista el certificado
+if (!fs.existsSync(rutaCertificado)) {
+    throw new Error(
+        `No se encontró el certificado SSL: ${rutaCertificado}`
+    );
+}
 
 // Configuración de conexión con Aiven
 const conexion = mysql.createConnection({
@@ -39,5 +54,4 @@ conexion.connect((error) => {
     console.log("¡Conexión con Aiven establecida correctamente!");
 });
 
-// Exportar conexión para las rutas del backend
 module.exports = conexion;
